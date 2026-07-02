@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    
+  <header class="log">
+    <div class="logo">
+ <h1>Portifolío</h1>
+ <img src="star.png" alt="logo do site" width="10px" size="10px">
+</div>
+<nav>
+<a href="inicio.html">voltar</a>
+</nav>
+ 
+</header>
+
+<div class="faq-container">
+    <div class="faq-item">
+        <div class="faq-question">
+            Como o site funciona?
+            <span class="arrow">▶</span>
+        </div>
+        <div class="faq-answer">
+       O Portfólio tem como objetivo reunir artistas e suas criações em um único ambiente,
+        permitindo que usuários descubram, explorem e apreciem diferentes estilos de arte, 
+        fotografias e outras expressões visuais de forma simples e acessível.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            Como funciona?
+            <span class="arrow">▶</span>
+        </div>
+        <div class="faq-answer">
+        O Portfólio é uma plataforma voltada para artistas independentes,
+        permitindo que publiquem e divulguem seus trabalhos para um público amplo.
+        Os usuários podem explorar diferentes estilos de arte, fotografias e projetos criativos, 
+        além de entrar em contato diretamente com os artistas para solicitar encomendas (commissions) e
+        desenvolver projetos personalizados.        
+            </div>
+            </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            Como funciona? (Cliente)
+            <span class="arrow">▶</span>
+        </div>
+        <div class="faq-answer">
+            Você, cliente, será capaz de navegar por artistas, encontrando assim seu artista ideal.
+        </div>
+    </div>
+
+
+     <div class="faq-item">
+        <div class="faq-question">
+            Como funciona? (Artista)
+            <span class="arrow">▶</span>
+        </div>
+        
+        <div class="faq-answer">
+            A plataforma permite que artistas independentes publiquem seus portfólios, promovam seus 
+            serviços e apresentem seus valores, tornando mais fácil para clientes encontrar profissionais 
+            alinhados aos seus interesses e solicitar trabalhos personalizados.
+
+        </div>
+    </div>
+
+     <div class="faq-item">
+        <div class="faq-question">
+            Como entrar em contato?
+            <span class="arrow">▶</span>
+        </div>
+        <div class="faq-answer">
+            Caso precise entrar em contato, poderá encontrar nossas informaçoes de contato no rodapé da página! Não hesite em entrar 
+        em contato, estaremos sempre felizes em te auxiliar!
+        </div>
+    </div>
+
+     <div class="faq-item">
+        <div class="faq-question">
+            Não consigo achar os termos de uso, quais são as regras?
+            <span class="arrow">▶</span>
+        </div>
+        <div class="faq-answer">
+          O Portfólio é uma comunidade baseada no respeito, na confiança e na valorização do trabalho artístico. Para garantir uma experiência segura e agradável para todos, artistas e clientes devem agir com profissionalismo, manter uma comunicação respeitosa e cumprir os acordos estabelecidos durante as negociações.
+
+Os artistas são responsáveis por entregar os trabalhos dentro dos prazos combinados e conforme as condições acordadas com o cliente. Da mesma forma, os clientes devem realizar os pagamentos nos valores e prazos definidos durante a contratação do serviço.
+
+Não serão tolerados comportamentos abusivos, assédio, discriminação, tentativas de fraude ou qualquer ação que prejudique outros usuários da plataforma. Além disso, é estritamente proibida a publicação, divulgação ou comercialização de conteúdos classificados como Not Safe For Work (NSFW) ou Not Safe For Life (NSFL), bem como materiais que promovam violência explícita, ódio, atividades ilegais ou qualquer conteúdo inadequado para o ambiente da comunidade.
+
+Ao utilizar a plataforma, todos os usuários concordam em seguir estas diretrizes, contribuindo para um espaço seguro, profissional e acolhedor para artistas independentes e seus clientes.
+
+        </div>
+    </div>
+</div>
+
+<footer>
+  <div >
+    <p id="a">© 2026 Todos os direitos reservados. Desenvolvido por Portifólio</p>
+  </div>
+</footer>
+ 
+<script>
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const item = question.parentElement;
+            item.classList.toggle('active');
+        });
+    });
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

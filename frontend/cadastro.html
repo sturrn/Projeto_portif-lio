@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Conta</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+      <header class="log">
+    <div class="logo">
+ <h1>Portifolío</h1>
+ <img src="star.png" alt="logo do site" width="10px" size="10px">
+</div>
+ 
+ <nav>
+    <a href="inicio.html">Início</a>
+    <a class="loginBtn" href="login.html">Entrar</a>
+    <a class="loginBtn" href="cadastro.html">Cadastro</a>
+</nav>
+</header>      
+
+    <h2>Criar Nova Conta</h2>
+    <form id="form-cadastro">
+        <input type="text" id="cad-nome" placeholder="Seu Nome" required><br><br>
+        <input type="email" id="cad-email" placeholder="Seu E-mail" required><br><br>
+        <input type="password" id="cad-senha" placeholder="Crie uma Senha" required><br><br>
+        <button type="submit">Cadastrar</button>
+       
+    </form>
+ 
+    <script>
+        document.getElementById('form-cadastro').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+ 
+            const nome = document.getElementById('cad-nome').value;
+            const email = document.getElementById('cad-email').value;
+            const senha = document.getElementById('cad-senha').value;
+ 
+            const dadosUsuario = { nome: nome, email: email, senha: senha };
+ 
+            localStorage.setItem(email, JSON.stringify(dadosUsuario));
+ 
+            alert("Cadastro realizado com sucesso!");
+            
+            window.location.href = "login.html";
+        });
+    </script>
+
+</body>
+</html>

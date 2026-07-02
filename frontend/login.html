@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+        <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+   <header class="log">
+    <div class="logo">
+ <h1>Portifolío</h1>
+ <img src="star.png" alt="logo do site" width="10px" size="10px">
+</div>
+ 
+ <nav>
+    <a href="inicio.html">Início</a>
+    <a class="loginBtn" href="login.html">Entrar</a>
+    <a class="loginBtn" href="cadastro.html">Cadastro</a>
+</nav>
+</header>      
+
+  <h2>Login</h2>
+    <form id="form-login">
+        <input type="email" id="login-email" placeholder="E-mail" required><br><br>
+        <input type="password" id="login-senha" placeholder="Senha" required><br><br>
+        <button type="submit">Entrar</button>
+    </form>
+          <script>
+        document.getElementById('form-login').addEventListener('submit', function(e) {
+            e.preventDefault();
+ 
+            const email = document.getElementById('login-email').value;
+            const senha = document.getElementById('login-senha').value;
+            const usuarioSalvo = localStorage.getItem(email);
+ 
+            if (usuarioSalvo) {
+                const usuario = JSON.parse(usuarioSalvo);
+ 
+                
+                if (usuario.senha === senha) {
+                  
+                    localStorage.setItem("usuarioLogado", email);
+                    window.location.href = "perfil.html";
+                } else {
+                    alert("Senha incorreta!");
+                }
+            } else {
+                alert("Este e-mail não está cadastrado!");
+            }
+        });
+    </script>
+
+
+</body>
+</html>

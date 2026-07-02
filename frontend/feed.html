@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>perfil</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: black; color:white; padding-bottom: 40px; }
+
+        .btn-edit-profile { background: #155f71;color:#fff; border: 1px solid #dbdbdb; padding: 5px 9px; border-radius: 4px; font-weight: 600; font-size: 14px; cursor: pointer; }
+         .btn{ text-decoration: none;color:#fff;background: #155f71; border: 1px solid #dbdbdb; padding: 5px 9px; border-radius: 4px; font-weight: 600; font-size: 14px; cursor: pointer; }
+        .main-container { max-width: 935px; margin: 80px auto 0; padding: 20px; }
+        .profile-header { display: flex; align-items: center; margin-bottom: 44px; border-bottom: 1px solid #dbdbdb; padding-bottom: 40px; }
+        .avatar-box { flex-basis: 30%; display: flex; justify-content: center; }
+        .insta { width: 150px; height: 150px; background:#155f71; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: bold; border: 4px solid #fff; box-shadow: 0 0 0 2px #dbdbdb; }
+        .info-box { flex-basis: 70%; padding-left: 20px; }
+        .username-row { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+        .username-row h2 { font-weight: 300; font-size: 28px; }
+        .stats-row { display: flex; gap: 40px; margin-bottom: 20px; font-size: 16px; }
+        .stats-row span strong { font-weight: 600; }
+        .bio-row p { font-size: 16px; line-height: 24px; }
+        .bio-row .phone-tag { color: #155f71; font-weight: 600; font-size: 14px; display: block; margin-top: 4px; }
+
+        
+        .posts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .post-item { position: relative; aspect-ratio: 1 / 1; background-color: #efefef; border-radius: 4px; overflow: hidden; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+        .post-item img { width: 100%; height: 100%; object-fit: cover; }
+        
+         
+        .post-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; gap: 20px; opacity: 0; transition: opacity 0.2s ease; }
+        .post-item:hover .post-overlay { opacity: 1; }
+
+        @media (max-width: 735px) {
+            .profile-header { flex-direction: column; text-align: center; gap: 20px; padding-bottom: 20px; }
+            .info-box { padding-left: 0; display: flex; flex-direction: column; align-items: center; }
+            .username-row { flex-direction: column; gap: 10px; }
+            .stats-row { justify-content: center; width: 100%; border-top: 1px solid #dbdbdb; border-bottom: 1px solid #dbdbdb; padding: 12px 0; }
+            .posts-grid { gap: 3px; }
+        }
+        @font-face {
+       font-family:"fonte";
+       src: url(Beholder\ Script.otf);
+        }
+        nav{
+       
+          background-color: #155f71;
+          color: #ffffff;
+          word-spacing: 1px;
+          display: flex;
+          flex-direction: row;
+          justify-content:center;
+          gap:16px;                    /*espaço entre*/
+          align-items:center;
+          backdrop-filter: blur(10px);
+          font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+          font-size: 25px;
+          }
+  header{
+      position: relative;
+      
+      border-bottom: 2px solid var(--border-color);
+     
+  }
+
+  nav a:hover {
+    background-color: #155f71; /* Cor muda ao passar o mouse */
+    color: rgb(0, 0, 0);
+    
+}
+  
+    </style>
+</head>
+<body>
+
+
+
+
+   
+    <main class="main-container">
+        
+        <header class="profile-header">
+            <div class="avatar-box">
+                <div id="insta-avatar" class="insta">U</div>
+            </div>
+            <div class="info-box">
+                <div class="username-row">
+                    <h2 id="insta-username">usuario_nome</h2>
+                </div>
+               
+                <div class="bio-row">
+                      <div class="bio-row">
+                    <p id="insta-bio">...</p>
+                    <span id="phone" class="phone-tag"></span>
+                    <button class="btn-edit-profile" id="btn-voltar-perfil">Editar Perfil</button>
+                    <a href="publicacao.html" class="btn">publicar</a>
+                    <a href="inicio.html" class="btn">Sair da conta</a>
+                </div>
+            </div>
+            <div class="stats-row">
+                <span><strong id="qtd-publicacoes">0</strong> publicações</span>
+            </div>
+        </header>
+
+        <!-- Galeria de Fotos -->
+            <section class="posts-grid" id="container-posts">
+            <!-- Os posts criados pelo JS vão entrar aqui automaticamente -->
+        </section>
+
+    </main>
+
+    <script>
+        const API = "http://localhost:3000";
+
+        async function carregarPerfil() {
+            const emailLogado = localStorage.getItem("usuarioLogado");
+            if (!emailLogado) {
+                window.location.href = "login.html";
+                return null;
+            }
+
+            const dadosUsuario = JSON.parse(localStorage.getItem(emailLogado)) || {};
+            const nomeTratado = dadosUsuario.nome || "usuario";
+            const usernameInsta = nomeTratado.toLowerCase().replace(/\s+/g, '_');
+
+            document.getElementById('insta-username').innerText = usernameInsta;
+            document.getElementById('insta-avatar').innerText = nomeTratado.charAt(0).toUpperCase();
+            document.getElementById('insta-bio').innerText = dadosUsuario.bio || "Nenhuma biografia adicionada ainda.";
+
+            if (dadosUsuario.telefone) {
+                document.getElementById('phone').innerText = "Contato: " + dadosUsuario.telefone;
+            }
+
+            return dadosUsuario;
+        }
+
+        async function carregarPosts() {
+            const emailLogado = localStorage.getItem("usuarioLogado");
+            const container = document.getElementById('container-posts');
+            const contador = document.getElementById('qtd-publicacoes');
+
+            if (!emailLogado) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            try {
+                const resposta = await fetch(`${API}/acervo?usuario_email=${encodeURIComponent(emailLogado)}`);
+                if (!resposta.ok) {
+                    throw new Error('Falha ao carregar o acervo');
+                }
+
+                const artes = await resposta.json();
+                contador.innerText = artes.length;
+
+                if (artes.length === 0) {
+                    container.innerHTML = `<div class="no-posts">Nenhuma publicação ainda</div>`;
+                    return;
+                }
+
+                container.innerHTML = "";
+                artes.forEach(arte => {
+                    container.innerHTML += `
+                        <div class="post-item" title="${arte.descricao || ''}">
+                            <img src="${arte.imagem}" alt="${arte.nome}" onerror="this.src='https://placehold.co/400x400?text=Imagem+indisponível'">
+                            <div class="post-overlay">
+                                <div>${arte.nome}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (erro) {
+                console.error(erro);
+                container.innerHTML = `<div class="no-posts">Erro ao carregar publicações.</div>`;
+                document.getElementById('qtd-publicacoes').innerText = "0";
+            }
+        }
+
+        window.onload = async function() {
+            await carregarPerfil();
+            await carregarPosts();
+        };
+
+        document.getElementById('btn-voltar-perfil').addEventListener('click', function() {
+            window.location.href = "perfil.html";
+        });
+    </script>
+</body>
+</html>

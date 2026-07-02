@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <a href="feed.html">Voltar</a>
+    <div>
+        
+        <div>
+            <h2>Publique sua arte!</h2>
+        </div>
+        <div>
+              <h2>Publique sua arte!</h2><BR>
+                
+            <form onsubmit="publicarArte(event)">
+                <input id="nome" type="text" placeholder="Título">
+                <div class="areaDrop" id="dropArea">
+                 Arraste uma imagem ou clique aqui
+                </div> 
+                <input type="file" id="imagem" accept="image/*">
+                <div class="preview" id="preview"></div>
+                <input id="descricao" type="text" placeholder="Descreva sua obra">
+                <input id="detalhes" type="text" placeholder="Informações adicionais (Se houver)">
+                <input id="preco" type="text" placeholder="Preço">
+                <button type="submit">Publicar</button>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #000;
+    color: rgb(0, 0, 0);
+    min-height: 100vh;
+}
+
+ 
+a{
+
+    position: absolute;
+    top: 20px;
+    left: 20px;
+
+    color: white;
+    text-decoration: none;
+
+    padding: 10px 20px;
+
+    border: 2px solid #0f5f73;
+    border-radius: 30px;
+
+    background: #111;
+
+    transition: .3s;
+}
+
+
+body > div{
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px;
+}
+
+/* TEXTO */
+h2{
+    color: #ffffff;
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+body > div > div:first-child{
+    display: none;
+}
+
+/* remove a caixa branca */
+body > div > div:first-child{
+    display: none;
+}
+/* FORM */
+form{
+    width: 340px;
+    background: #f1f1f1;
+    padding: 30px;
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* INPUTS */
+input[type="text"]{
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: white;
+    font-size: 15px;
+}
+
+input[type="text"]:focus{
+    outline: none;
+    border-color: #0f5f73;
+    box-shadow: 0 0 5px rgba(15,95,115,0.4);
+}
+
+/* INPUT FILE */
+input[type="file"]{
+    display: none;
+}
+
+/* DRAG AREA */
+.areaDrop{
+    width: 100%;
+    height: 190px;
+
+    border: 2px dashed #0f5f73;
+    border-radius: 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background: #e9e9e9;
+    color: #555;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.areaDrop:hover{
+    background: #dcdcdc;
+    border-color: #000;
+}
+
+/* PREVIEW */
+.preview{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.preview img{
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* BOTÃO */
+button{
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+
+    background: #0f5f73;
+    color: white;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover{
+    background: #083846;
+}
+
+/* RESPONSIVO */
+@media(max-width: 1200px){
+
+    body > div{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    body > div > div:first-child{
+        width: 90%;
+        height: 500px;
+    }
+
+    form{
+        width: 90%;
+        max-width: 400px;
+    }
+}
+
+
+/* hover geral */
+nav a:hover{
+    background: #ffffff;
+}
+
+
+.loginBtn{
+    border: 2px solid #0f5f73;
+
+    background: transparent;
+
+    color: white;
+
+    border-radius: 50px;
+
+    padding: 10px 22px;
+
+    transition: 0.3s;
+}
+
+.loginBtn:hover{
+    background: #0f5f73;
+
+    transform: scale(1.05);
+
+    box-shadow: 0 0 15px rgba(15,95,115,0.6);
+}
+
+
+nav a{
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+
+    padding: 10px 18px;
+
+    border-radius: 30px;
+
+    transition: 0.3s;
+}
+    </style>
+
+
+<script>
+const API = "http://localhost:3000";
+
+async function publicarArte(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim();
+    const imagemFile = document.getElementById("imagem").files[0];
+    const descricao = document.getElementById("descricao").value.trim();
+    const detalhes = document.getElementById("detalhes").value.trim();
+    const preco = document.getElementById("preco").value.trim();
+
+    if (!nome || !imagemFile || !descricao) {
+        alert("Preencha t�tulo, imagem e descri��o para publicar.");
+        return;
+    }
+
+    const imagem = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.readAsDataURL(imagemFile);
+    });
+
+    const usuario_email = localStorage.getItem("usuarioLogado");
+    if (!usuario_email) {
+        alert("Você precisa estar logado para publicar.");
+        return;
+    }
+
+    const novaArte = { nome, imagem, descricao, detalhes, preco, usuario_email };
+
+    try {
+        const resposta = await fetch(`${API}/acervo`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(novaArte)
+        });
+
+        const dados = await resposta.json();
+        if (!resposta.ok) {
+            alert(dados.erro || "Erro ao publicar arte.");
+            return;
+        }
+
+        alert("Arte publicada com sucesso!");
+        window.location.href = "feed.html";
+    } catch (erro) {
+        console.error(erro);
+        alert("N�o foi poss�vel conectar ao servidor.");
+    }
+}
+
+const dropArea = document.getElementById("dropArea");
+const input = document.getElementById("imagem");
+const preview = document.getElementById("preview");
+
+if (dropArea && input && preview) {
+    dropArea.addEventListener("click", () => input.click());
+
+    input.addEventListener("change", (e) => showImage(e.target.files[0]));
+
+    dropArea.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropArea.classList.add("hover");
+    });
+
+    dropArea.addEventListener("dragleave", () => dropArea.classList.remove("hover"));
+
+    dropArea.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropArea.classList.remove("hover");
+
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith("image/")) {
+            showImage(file);
+            input.files = e.dataTransfer.files;
+        } else {
+            alert("Envie apenas imagens.");
+        }
+    });
+
+    function showImage(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+            preview.innerHTML = `<img src="${reader.result}" alt="Preview">`;
+        };
+        reader.readAsDataURL(file);
+    }
+}
+</script>
+ 
+</body>
+</html>

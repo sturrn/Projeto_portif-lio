@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+ 
+<body>
+
+    <div id="login">
+
+        <h1>Login Admin</h1>
+
+        <input
+            type="password"
+            id="senhaAdmin"
+            placeholder="Digite a senha"
+        >
+
+        <br><br>
+
+        <button type="button" onclick="loginAdmin()">
+            Entrar
+        </button>
+
+        <p id="mensagem"></p>
+
+    </div>
+
+    <div id="painel" style="display:none;">
+
+        <h2>Usuários cadastrados</h2>
+
+        <ul id="listaUsuarios"></ul>
+
+        <button onclick="logout()">
+            Sair
+        </button>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
+ 
