@@ -14,14 +14,6 @@ app.use(express.urlencoded({
     limit: "100mb"
 }));
 
-const db = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    password: "",
-    database: "portifolio",
-    supportBigNumbers: true,
-    bigNumberStrings: true
-});
 
 const db = mysql.createConnection({
     host: process.env.DB_HOST || "localhost",
@@ -341,4 +333,3 @@ app.put("/acervo/:id", (req, res) => {
         console.log("Servidor rodando em: ")
         console.log(`porta ${PORT}`)
     })
-    
