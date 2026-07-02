@@ -23,6 +23,15 @@ const db = mysql.createConnection({
     bigNumberStrings: true
 });
 
+const db = mysql.createConnection({
+    host: process.env.DB_HOST || "localhost",
+    user: process.env.DB_USER || "root",
+    password: process.env.DB_PASSWORD || "",
+    database: process.env.DB_NAME || "portifolio",
+    port: process.env.DB_PORT || 3306,
+    ssl: process.env.DB_HOST ? { rejectUnauthorized: false} : null
+});
+
 db.on("error", (erro) => {
     console.error("MySQL connection error:", erro);
 });
@@ -326,6 +335,10 @@ app.put("/acervo/:id", (req, res) => {
 });
 
 
-app.listen(3000, () => {
-    console.log("Servidor rodando em http://localhost:3000");
-});                                                                                                                                                                                 
+
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log("Servidor rodando em: ")
+        console.log(`porta ${PORT}`)
+    })
+    
