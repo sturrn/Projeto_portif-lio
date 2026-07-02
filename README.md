@@ -77,6 +77,8 @@ Implementação das requisições GET, POST, PUT e DELETE para comunicação ent
 
 Integração da aplicação com o banco de dados MySQL para armazenamento das informações. 
 
+
+
 Implementações 1.2 
 
 Durante esta etapa do desenvolvimento foram realizadas diversas melhorias e novas implementações na plataforma. 
