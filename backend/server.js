@@ -253,6 +253,7 @@ app.get("/acervo", (req, res) => {
 // CADASTRAR ARTE
 app.post("/acervo", (req, res) => {
 
+    const body = req.body || {};
     const {
         nome,
         imagem,
@@ -260,20 +261,36 @@ app.post("/acervo", (req, res) => {
         detalhes,
         preco,
         usuario_email
-    } = req.body;
+    } = body;
+
+    const nomeFinal = typeof nome === "string" ? nome.trim() : "";
+    const descricaoFinal = typeof descricao === "string" ? descricao.trim() : "";
+    const detalhesFinal = typeof detalhes === "string" ? detalhes.trim() : null;
+    const precoFinal = typeof preco === "string" ? preco.trim() : null;
+    const usuarioEmailFinal = typeof usuario_email === "string" ? usuario_email.trim() : null;
+    const imagemFinal = typeof imagem === "string" ? imagem : "";
+
+    if (!nomeFinal || !descricaoFinal || !imagemFinal) {
+        return res.status(400).json({
+            erro: "Preencha título, descrição e imagem para publicar"
+        });
+    }
+
+    console.log("Recebendo arte:", { nomeFinal, descricaoFinal, precoFinal, usuarioEmailFinal, imagemLength: imagemFinal.length });
 
     db.query(
         `INSERT INTO acervo
         (nome, imagem, descricao, detalhes, preco, usuario_email, ativo)
         VALUES (?, ?, ?, ?, ?, ?, 1)`,
-        [nome, imagem, descricao, detalhes, preco, usuario_email],
+        [nomeFinal, imagemFinal, descricaoFinal, detalhesFinal, precoFinal, usuarioEmailFinal],
         (erro) => {
 
             if (erro) {
-                console.log(erro);
+                console.error("Erro ao inserir arte:", erro);
 
                 return res.status(500).json({
-                    erro: "Erro ao salvar arte"
+                    erro: "Erro ao salvar arte",
+                    detalhe: erro.sqlMessage || erro.message
                 });
             }
 

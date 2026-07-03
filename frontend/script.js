@@ -2,6 +2,36 @@ const API = window.location.hostname === "localhost" ||  window.location.hostnam
 ? "http://localhost:3000"
 : "https://projeto-portif-lio.onrender.com";
 
+async function converterImagemParaBase64(file) {
+    if (!file) return "";
+
+    const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+            const maxWidth = 1200;
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.floor(img.width * scale));
+            canvas.height = Math.max(1, Math.floor(img.height * scale));
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            const mimeType = file.type === "image/png" ? "image/jpeg" : (file.type || "image/jpeg");
+            resolve(canvas.toDataURL(mimeType, 0.75));
+        };
+        img.onerror = reject;
+        img.src = dataUrl;
+    });
+}
+
 //funções integradas ao backend
 async function publicarArte(event) {
     event.preventDefault();
@@ -12,16 +42,12 @@ async function publicarArte(event) {
     const detalhes = document.getElementById("detalhes").value;
     const preco = document.getElementById("preco").value;
 
-    // converter a imagem pra base64 pra funcionar
-    let imagem = "";
-    if (imagemFile) {
-        imagem = await new Promise((resolve) => {
-            const reader = new FileReader(); //cria um leitor de arquivos
-            reader.onload = (e) => resolve(e.target.result); //quando o arquivo for lido resolve a promessa / e.target.result tem a string em base64 da imagem
-            //promessa é responsável por esperar o resultado do leitor, e quando tiver o resultado, ele é passado pra função resolve, que é a função que vai retornar o resultado da promessa
-            reader.readAsDataURL(imagemFile); //le o arquivo e converte pra base64 pra poder ser lido no backend
-        });
+    if (!nome || !imagemFile || !descricao) {
+        alert("Preencha título, imagem e descrição para publicar.");
+        return;
     }
+
+    const imagem = await converterImagemParaBase64(imagemFile);
 
     // Pegar o email do usuário logado
     const usuarioEmail = localStorage.getItem("usuarioLogado");
@@ -173,7 +199,7 @@ function mostrar(id) {
 
 
 //entrar
-const API = "http://localhost:3000";
+// API já definida acima
 
 // LOGIN ADMIN
 async function loginAdmin() {

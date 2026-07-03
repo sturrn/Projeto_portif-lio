@@ -157,7 +157,7 @@ function mostrar(id) {
 
 
 //entrar
-const API = "http://localhost:3000";
+// API já definida acima
 
 // LOGIN ADMIN
 async function loginAdmin() {
